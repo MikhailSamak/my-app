@@ -1,3 +1,1 @@
-web: python site_project/run.py
-
-
+web: gunicorn app:app
