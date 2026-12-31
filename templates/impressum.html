@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="legal-header" id="start">
+  <div class="wrap bar">
+    {{ brand() }}
+    <div class="legal-languages" aria-label="{{ t.language }}" role="group">
+      {% for code, name in languages.items() %}
+        <a lang="{{ code }}" hreflang="{{ code }}" aria-label="{{ name }}" href="{{ page(code) }}" {% if code == lang %}aria-current="page"{% endif %}>{{ code|upper }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</header>
+<main class="wrap legal-main" id="main">
+  <a class="inline legal-back" href="{{ homepage }}">{{ icon('back') }}{{ t.legal.go_home }}</a>
+  {% block document %}
+  <h1 class="section-title">{{ t.legal.title }}</h1>
+  <div class="legal-grid">
+    <section>
+      <h2>{{ t.legal.provider }}</h2>
+      <address>
+        <strong lang="de">{{ company.name }}</strong><br>
+        <span lang="de">{{ company.street }}<br>{{ company.postcode }} {{ company.city }}</span><br>
+        {{ t.legal.country }}
+      </address>
+    </section>
+    <section>
+      <h2>{{ t.legal.register }}</h2>
+      <dl>
+        <dt>{{ t.legal.court }}</dt><dd lang="de">{{ company.court }}</dd>
+        <dt>{{ t.legal.number }}</dt><dd>{{ company.registration }}</dd>
+        <dt>{{ t.legal.seat }}</dt><dd lang="de">{{ company.city }}</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>{{ t.legal.director }}</h2>
+      <p>{{ company.director }}</p>
+    </section>
+    {% if email %}
+    <section>
+      <h2>{{ t.contact }}</h2>
+      <p>{{ t.legal.email }}: <a class="inline" href="mailto:{{ email }}">{{ email }}{{ icon('diagonal') }}</a></p>
+      <p><a class="inline" href="{{ homepage }}#kontakt">{{ t.cta }}{{ icon('diagonal') }}</a></p>
+    </section>
+    {% endif %}
+  </div>
+  {% endblock %}
+</main>
+{% endblock %}

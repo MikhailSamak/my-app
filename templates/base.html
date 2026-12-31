@@ -1,198 +1,165 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="{{ lang }}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Прогресс-Електро</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-            background: url("{{ url_for('static', filename='background.jpg') }}") no-repeat center center fixed;
-            background-size: cover;
-            position: relative;
-            overflow: hidden;
-            color: #333;
-        }
-
-        .glass-container {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            width: 60%;
-            margin: 50px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .logo {
-            height: 80px;
-        }
-
-        .button-container {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 10px;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-        }
-
-        .button {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 12px 24px;
-            cursor: pointer;
-            transition: 0.3s;
-            border-radius: 10px;
-            backdrop-filter: blur(5px);
-            color: black;
-            font-weight: bold;
-        }
-
-        .button:hover {
-            background: rgba(255, 255, 255, 0.4);
-        }
-
-        .info-section {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            text-align: left;
-            max-width: 600px;
-            width: auto;
-            margin: 30px auto;
-            display: none;
-        }
-
-        .language-selector {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
-            padding: 5px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if section == 'datenschutz' %}
+  <title>{{ privacy.title }} | {{ company.name }}</title>
+  <meta name="description" content="{{ privacy.summary }}">
+  <meta name="robots" content="noindex">
+  {% else %}
+  <title>{{ t.legal.title ~ ' | ' ~ company.name if is_legal else t.title }}</title>
+  <meta name="description" content="{{ t.legal.provider ~ ' · ' ~ company.name if is_legal else t.description }}">
+  {% endif %}
+  <meta name="theme-color" content="#101d2a">
+  <link rel="icon" href="{{ asset('pe.svg') }}">
+  {% for code in languages %}<link rel="alternate" hreflang="{{ code }}" href="{{ page(code) }}">
+  {% endfor %}
+  <link rel="stylesheet" href="{{ asset('progress.css') }}">
+  {% if not is_legal %}<script defer src="{{ asset('progress.js') }}"></script>{% endif %}
 </head>
 <body>
-    <div class="glass-container">
-        <img src="{{ url_for('static', filename='logo.png') }}" alt="Логотип" class="logo">
-        <div>
-            <h1 id="welcome-text">Прогресс-Електро</h1>
-            <p id="subtitle-text">Инженерные технологии под ключ</p>
+{% macro icon(name, cls='') -%}
+<svg class="icon {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+{% macro brand() -%}
+<a class="brand" href="{{ homepage if is_legal else '#start' }}" aria-label="Progress-Elektro">
+  <svg viewBox="0 0 52 50" fill="currentColor" aria-hidden="true"><path d="M12 4h26c9.7 0 14.5 6.7 11 15-3 7-9.2 11-19 11h-8l6.5-9H33c3.7 0 6.1-1.6 6.7-4.1.6-2.7-.9-4-4.8-4H18L3 33z"/><path d="M0 46 21.3 17H31L19.6 33h8.5L9 49l5.8-11H12L6 46z"/></svg>
+  <span>Progress<span class="brand-tail">-Elektro</span></span>
+</a>
+{%- endmacro %}
+{% set sections = ['start','leistungen','praxis','unternehmen'] %}
+<a class="skip" href="#main">{{ t.skip }}</a>
+{% include "icons.html" %}
+{% block content %}
+<main id="main">
+  <section class="hero" id="start" aria-label="Progress-Elektro">
+    <div class="scenes" aria-hidden="true">
+      {% for photo in pictures %}
+      <img class="scene {{ 'visible' if loop.first }}" src="{{ asset(photo ~ '.webp') }}" width="1536" height="1024" alt="" fetchpriority="{{ 'high' if loop.first else 'low' }}">
+      {% endfor %}
+    </div>
+    <header>
+      <div class="wrap bar">
+        {{ brand() }}
+        <nav id="main-links" aria-label="{{ t.menu }}">
+          {% for id in sections %}<a class="{{ 'current' if loop.first }}" href="#{{ id }}">{{ t.nav[loop.index0] }}</a>{% endfor %}
+          <a class="phone-contact" href="#kontakt">{{ t.contact }}</a>
+        </nav>
+        <div class="actions">
+          <details class="lang">
+            <summary aria-label="{{ t.language }}: {{ languages[lang] }}">{{ icon('globe') }}{{ lang|upper }}{{ icon('chevron') }}</summary>
+            <div class="picker">
+              {% for code, name in languages.items() %}
+              <a lang="{{ code }}" hreflang="{{ code }}" href="{{ page(code) }}" {% if code == lang %}aria-current="page"{% endif %}>{{ name }}{% if code == lang %}{{ icon('check') }}{% endif %}</a>
+              {% endfor %}
+            </div>
+          </details>
+          <a class="btn head-contact" href="#kontakt">{{ t.contact }}{{ icon('diagonal') }}</a>
+          <button class="burger" aria-controls="main-links" aria-expanded="false" aria-label="{{ t.menu }}">{{ icon('menu') }}{{ icon('close') }}</button>
         </div>
+      </div>
+    </header>
+    <div class="wrap introduction">
+      <div class="location">{{ icon('pin') }}{{ t.region }}</div>
+      <div aria-live="polite" aria-atomic="true" class="topics">
+        {% for line1,line2,desc,topic in t.slides %}
+        <div class="topic" {% if not loop.first %}hidden{% endif %}>
+          {% if loop.first %}<h1>{% else %}<h2>{% endif %}{{ line1 }}<br>{{ line2 }}<span>.</span>{% if loop.first %}</h1>{% else %}</h2>{% endif %}
+          <p>{{ desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="#kontakt" id="project">{{ t.cta }}{{ icon('diagonal') }}</a>
+        <a class="explore" href="#leistungen">{{ t.explore }}{{ icon('down') }}</a>
+      </div>
     </div>
-
-    <div class="button-container">
-        <button class="button" onclick="showInfo('about-info')">О компании</button>
-        <button class="button" onclick="showInfo('services-info')">Наши услуги</button>
-        <button class="button" onclick="showInfo('contacts-info')">Контакты</button>
-        <button class="button" onclick="showInfo('feedback-info')">Обратная связь</button>
-        <button class="button" onclick="showInfo('blog-info')">Блог</button>
-        <button class="button" onclick="showInfo('portfolio-info')">Портфолио</button>
+    <div class="wrap controls">
+      <div class="pages">
+        {% for slide in t.slides %}
+        <button aria-label="{{ slide[3] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><span>0{{ loop.index }}</span></button>
+        {% endfor %}
+      </div>
+      <div class="steppers">
+        <button aria-label="{{ t.prev }}" data-step="-1">{{ icon('back') }}</button>
+        <button aria-label="{{ t.next }}" data-step="1">{{ icon('right') }}</button>
+      </div>
     </div>
-
-    <div class="info-section" id="about-info">
-        <h2>О нас</h2>
-        <p>Мы специализируемся на подготовке данных для ИИ, программных и электротехнических работ.</p>
+  </section>
+  <section id="leistungen" class="wrap section">
+    <h2 class="section-title">{{ t.services }}</h2>
+    <div class="services">
+    {% for name,short,desc in t['items'] %}
+      <article class="service">
+        <details>
+          <summary>
+            <span class="service-top">{{ icon('service' ~ loop.index) }}<span class="out">{{ icon('diagonal') }}</span></span>
+            <strong>{{ name }}</strong>
+            <span class="summary">{{ short }}</span>
+          </summary>
+          <div class="info"><p>{{ desc }}</p><a class="inline" href="#kontakt" data-topic="{{ loop.index0 }}">{{ t.ask }}{{ icon('diagonal') }}</a></div>
+        </details>
+      </article>
+    {% endfor %}
     </div>
-    <div class="info-section" id="services-info">
-        <h2>Наши услуги</h2>
-        <p>Мы предоставляем полный спектр инженерных услуг.</p>
+  </section>
+  <section id="praxis" class="soft">
+    <div class="wrap section split">
+      <h2 class="section-title">{{ t.cases }}</h2>
+      <div class="cases">
+        {% for question, answer in t.examples %}
+        <details {% if loop.first %}open{% endif %}>
+          <summary>{{ question }}{{ icon('plus') }}</summary>
+          <p>{{ answer }}</p>
+        </details>
+        {% endfor %}
+      </div>
     </div>
-    <div class="info-section" id="contacts-info">
-        <h2>Контакты</h2>
-        <p>Свяжитесь с нами по email: info@example.com</p>
+  </section>
+  <section id="unternehmen" class="wrap section split">
+    <div><p class="label">{{ t.about }}</p><h2><span>Progress-Elektro</span> {{ t.about_title.split(' ', 1)[1] }}</h2><p class="intro">{{ t.about_text }}</p></div>
+    <ol class="steps">
+      {% for heading,detail in t.process %}<li><strong>{{ heading }}</strong><p>{{ detail }}</p></li>{% endfor %}
+    </ol>
+  </section>
+  <section id="kontakt">
+    <div class="wrap section split">
+      <div>
+        <p class="label">{{ t.contact }}</p>
+        <h2>{{ t.contact_title }}</h2><p class="intro">{{ t.contact_text }}</p>
+        {% if email %}<a href="mailto:{{ email }}" class="inline">{{ email }}{{ icon('diagonal') }}</a>{% endif %}
+      </div>
+      <form data-email="{{ email }}" data-success="{{ t.copied }}" data-fallback="{{ t.fallback }}" data-required="{{ t.required }}">
+        <label for="subject">{{ t.topic }}</label>
+        <select id="subject">
+          <option value="">{{ t.other }}</option>
+          {% for item in t['items'] %}<option>{{ item[0] }}</option>{% endfor %}
+        </select>
+        <label for="message">{{ t.message }}</label>
+        <textarea required id="message" rows="4" maxlength="1200" placeholder="{{ t.hint }}"></textarea>
+        <p class="notice">{{ t.notice if email else t.preview }} <a class="data-link" href="{{ privacy_url }}">{{ privacy.link }}</a></p>
+        <div class="buttons">
+          {% if email %}<button class="btn primary" type="submit">{{ t.mail }}{{ icon('diagonal') }}</button>{% endif %}
+          <button class="btn {{ 'secondary' if email else 'primary' }}" type="{{ 'button' if email else 'submit' }}" id="copy">{{ t['copy'] }}{{ icon('copy') }}</button>
+        </div>
+        <p id="result" role="status"></p>
+        <textarea aria-label="{{ t['copy'] }}" id="manual" hidden readonly rows="5"></textarea>
+      </form>
     </div>
-    <div class="info-section" id="feedback-info">
-        <h2>Обратная связь</h2>
-        <p>Мы всегда рады вашим предложениям и отзывам!</p>
+  </section>
+</main>
+{% endblock %}
+<footer>
+  <div class="wrap">
+    {{ brand() }}
+    <span lang="de">{{ company.name }}</span>
+    <div class="legal-links">
+      <a class="imprint-link" href="{{ imprint_url }}" {% if section == 'impressum' %}aria-current="page"{% endif %}>{{ t.legal.title }}</a>
+      <a class="imprint-link" href="{{ privacy_url }}" {% if section == 'datenschutz' %}aria-current="page"{% endif %}>{{ privacy.link }}</a>
     </div>
-    <div class="info-section" id="blog-info">
-        <h2>Блог</h2>
-        <p>Читайте последние новости и статьи о технологиях и инновациях.</p>
-    </div>
-    <div class="info-section" id="portfolio-info">
-        <h2>Портфолио</h2>
-        <p>Ознакомьтесь с нашими проектами и успешными кейсами.</p>
-    </div>
-
-    <select class="language-selector" id="language-select" onchange="changeLanguage()">
-        <option value="ru">🇷🇺 Русский</option>
-        <option value="en">🇬🇧 English</option>
-        <option value="de">🇩🇪 Deutsch</option>
-    </select>
-
-    <script>
-        const translations = {
-            ru: {
-                title: "Прогресс-Електро",
-                subtitle: "Инженерные технологии под ключ",
-                about: "О компании",
-                services: "Наши услуги",
-                contacts: "Контакты",
-                feedback: "Обратная связь",
-                blog: "Блог",
-                portfolio: "Портфолио"
-            },
-            en: {
-                title: "Progress-Elektro",
-                subtitle: "Engineering solutions turnkey",
-                about: "About Us",
-                services: "Our Services",
-                contacts: "Contacts",
-                feedback: "Feedback",
-                blog: "Blog",
-                portfolio: "Portfolio"
-            },
-            de: {
-                title: "Progress-Elektro",
-                subtitle: "Schlüsselfertige Ingenieurlösungen",
-                about: "Über Uns",
-                services: "Unsere Dienstleistungen",
-                contacts: "Kontakte",
-                feedback: "Feedback",
-                blog: "Blog",
-                portfolio: "Portfolio"
-            }
-        };
-
-        function showInfo(sectionId) {
-            document.querySelectorAll('.info-section').forEach(section => {
-                section.style.display = 'none';
-            });
-            document.getElementById(sectionId).style.display = 'block';
-        }
-
-        function changeLanguage() {
-            const lang = document.getElementById("language-select").value;
-            const keys = ["about", "services", "contacts", "feedback", "blog", "portfolio"];
-            
-            document.getElementById("welcome-text").innerText = translations[lang].title;
-            document.getElementById("subtitle-text").innerText = translations[lang].subtitle;
-            document.querySelectorAll(".button").forEach((btn, index) => {
-                btn.innerText = translations[lang][keys[index]];
-            });
-            document.querySelectorAll(".info-section").forEach(section => {
-                const id = section.id.replace("-info", "");
-                section.querySelector("h2").innerText = translations[lang][id];
-            });
-        }
-    </script>
+    <a class="inline" href="#start">{{ t.back }}{{ icon('up') }}</a>
+  </div>
+</footer>
 </body>
 </html>
-
-
-
