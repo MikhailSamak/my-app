@@ -1,0 +1,50 @@
+{% extends "impressum.html" %}
+{% block document %}
+  <article class="privacy">
+    <h1 class="section-title">{{ privacy.title }}</h1>
+    <section>
+      <h2>{{ privacy.controller }}</h2>
+      <address lang="de">
+        <strong>{{ company.name }}</strong><br>
+        {{ company.street }}, {{ company.postcode }} {{ company.city }}, <span lang="{{ lang }}">{{ t.legal.country }}</span>
+        {% if email %}<br><a class="inline" href="mailto:{{ email }}">{{ email }}{{ icon('diagonal') }}</a>{% endif %}
+      </address>
+    </section>
+    <section>
+      <h2>{{ privacy.access }}</h2>
+      <p>{{ privacy.access_text }}</p>
+      <p>{{ privacy.purpose }}</p>
+      <p>{{ privacy.hosting }}</p>
+      <p>{{ privacy.tracking }}</p>
+    </section>
+    <section>
+      <h2>{{ privacy.compose }}</h2>
+      <p>{{ privacy.compose_text }}</p>
+    </section>
+    <section>
+      <h2>{{ privacy.email_title }}</h2>
+      <p>{{ privacy.email_text }}</p>
+      <p>{{ privacy.mailbox }}</p>
+      <p>{{ privacy.basis }}</p>
+      <p>{{ privacy.retention }}</p>
+    </section>
+    <section>
+      <h2>{{ privacy.transfers }}</h2>
+      <p>{{ privacy.transfer_text }}</p>
+      <p>{{ privacy.safeguards }}</p>
+      <p>{{ privacy.terms }}
+        <a class="authority" href="https://render.com/dpa" rel="noreferrer">Render</a>
+        · <a class="authority" href="https://www.namecheap.com/legal/universal/data-processing-addendum/" rel="noreferrer">Namecheap</a>.
+      </p>
+    </section>
+    <section>
+      <h2>{{ privacy.rights }}</h2>
+      <p>{{ privacy.rights_text }}</p>
+      <p>{{ privacy.complaint }} <a class="authority" lang="de" href="https://www.ldi.nrw.de/" rel="noreferrer">Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)</a>.</p>
+    </section>
+    <section class="objection">
+      <h2>{{ privacy.object }}</h2>
+      <p>{{ privacy.object_text }}</p>
+    </section>
+  </article>
+{% endblock %}
