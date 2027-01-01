@@ -1,0 +1,32 @@
+.sw-art{pointer-events:none;align-self:center;width:100%;min-width:0}
+.sw-art svg{width:100%;height:auto;display:block}
+.tf-copy h1,:lang(de) .tf-copy h1,:lang(ru) .tf-copy h1{font-size:min(4.44vw,67px);hyphens:none;text-wrap:balance}
+.tf-copy h1 span{display:inline-block;margin-top:.09em}
+.sw-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:36px 0 24px}
+.sw-areas article{padding:clamp(22px,3vw,42px);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:0 0 18px 18px}
+.sw-areas article span{font-size:clamp(38px,4vw,60px);font-weight:650;letter-spacing:-.055em}
+.sw-areas h3,.sw-example h3{margin:18px 0 9px;font-size:clamp(20px,1.65vw,27px);line-height:1.16;letter-spacing:-.025em}
+.sw-areas p,.sw-example p:not(.label){color:var(--grey);line-height:1.6}
+.sw-example{border-radius:16px;background:white;padding:clamp(20px,2.4vw,36px);margin-top:24px}
+.sw-example h3~h3{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+#umfang .intro{max-width:79ch}
+#umfang .inline{max-width:100%;align-items:center}
+#main{overflow-wrap:anywhere}
+@media(max-width:940px){
+  .tf-copy h1,:lang(de) .tf-copy h1,:lang(ru) .tf-copy h1{font-size:min(8.7vw,68px)}
+  .sw-art{max-width:445px;margin:18px auto 0}
+}
+@media(max-width:670px){
+  .sw-areas{grid-template-columns:1fr;gap:18px}
+  .sw-art{max-width:290px}
+  .tf-copy h1,:lang(de) .tf-copy h1,:lang(ru) .tf-copy h1{font-size:8.55vw}
+}
+
+.tf-copy .sw-limit{max-width:51ch;margin:0 0 24px;padding-left:16px;border-left:3px solid var(--gold);line-height:1.55;color:#e3edf3;font-size:clamp(16px,1.15vw,19px)}
+.tf-copy h1 span{font-size:.77em;line-height:1.15;text-wrap:balance}
+
+/* Keep the two Russian words intact, including on narrow screens. */
+.tf-copy h1:lang(ru){font-size:min(4.44vw,67px);hyphens:none;word-break:normal}
+@media(max-width:940px){
+  .tf-copy h1:lang(ru){font-size:min(8.35vw,64px)}
+}
