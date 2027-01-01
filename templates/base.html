@@ -114,6 +114,7 @@
           <a class="{{ 'current' if loop.first }}" href="#{{ id }}">{{ t.nav[loop.index0] }}</a>
           {% if id == 'leistungen' %}
           <a class="trafo-nav" href="{{ page(lang, 'transformatorenwartung') }}">{{ service.menu_name }}</a>
+          <a class="switch-nav" href="{{ page(lang, 'schalthandlungen') }}">{{ switch.menu_name }}</a>
           {% endif %}
           {% endfor %}
           <a class="phone-contact" href="#kontakt">{{ t.contact }}</a>
