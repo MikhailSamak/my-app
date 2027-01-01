@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if section == 'transformatorenwartung' %}
+  {% if section == 'schalthandlungen' %}
+  <title>{{ switch.title }} | Progress-Elektro</title>
+  <meta name="description" content="{{ switch.description }}">
+  {% elif section == 'transformatorenwartung' %}
   <title>{{ service.title }} | Progress-Elektro</title>
   <meta name="description" content="{{ service.description }}">
   {% elif section == 'datenschutz' %}
@@ -21,6 +24,7 @@
   <link rel="stylesheet" href="{{ asset('progress.css') }}">
   <link rel="stylesheet" href="{{ asset('transformer.css') }}">
   {% if not is_legal %}<script defer src="{{ asset('progress.js') }}"></script>{% endif %}
+  {% if section == 'schalthandlungen' %}<link rel="stylesheet" href="{{ asset('switching.css') }}">{% endif %}
 </head>
 <body>
 {% macro icon(name, cls='') -%}
@@ -36,8 +40,24 @@
 <a class="skip" href="#main">{{ t.skip }}</a>
 {% include "icons.html" %}
 {% macro contact_form() -%}
-      <form {% if section == 'transformatorenwartung' %}data-selection="{{ service.choose }}" data-empty="{{ service.unset }}"{% endif %} data-service="{{ service.topic if section == 'transformatorenwartung' else '' }}" data-email="{{ email }}" data-success="{{ t.copied }}" data-fallback="{{ t.fallback }}" data-required="{{ t.required }}">
-        {% if section == 'transformatorenwartung' %}
+      <form {% if section == 'transformatorenwartung' %}data-selection="{{ service.choose }}" data-empty="{{ service.unset }}"{% endif %} data-service="{{ switch.topic if section == 'schalthandlungen' else service.topic if section == 'transformatorenwartung' else '' }}" data-email="{{ email }}" data-success="{{ t.copied }}" data-fallback="{{ t.fallback }}" data-required="{{ t.required }}">
+        {% if section == 'schalthandlungen' %}
+        <label for="subject">{{ switch.voltage }}</label>
+        <select id="subject">
+          {% for item in switch.voltages %}<option>{{ item }}</option>{% endfor %}
+        </select>
+        {% for field, hint, choices in switch.fields %}
+        <label for="sw{{ loop.index }}">{{ field }}</label>
+        {% if choices %}
+        <select id="sw{{ loop.index }}" data-detail="{{ field }}">
+          <option value="">{{ hint }}</option>
+          {% for choice in choices %}<option>{{ choice }}</option>{% endfor %}
+        </select>
+        {% else %}
+        <input id="sw{{ loop.index }}" data-detail="{{ field }}" maxlength="85" placeholder="{{ hint }}">
+        {% endif %}
+        {% endfor %}
+        {% elif section == 'transformatorenwartung' %}
         <label for="subject">{{ service.kind }}</label>
         <select id="subject">
           <option>{{ service.unknown }}</option>
@@ -64,10 +84,11 @@
           <option value="">{{ t.other }}</option>
           {% for item in t['items'] %}<option>{{ item[0] }}</option>{% endfor %}
           <option>{{ service.topic }}</option>
+          <option>{{ switch.topic }}</option>
         </select>
         {% endif %}
-        <label for="message">{{ service.tip if section == 'transformatorenwartung' else t.message }}</label>
-        <textarea {% if section != 'transformatorenwartung' %}required {% endif %}id="message" rows="4" maxlength="1200" placeholder="{{ service.hint if section == 'transformatorenwartung' else t.hint }}"></textarea>
+        <label for="message">{{ switch.tip if section == 'schalthandlungen' else service.tip if section == 'transformatorenwartung' else t.message }}</label>
+        <textarea {% if section != 'transformatorenwartung' %}required {% endif %}id="message" rows="4" maxlength="1200" placeholder="{{ switch.hint if section == 'schalthandlungen' else service.hint if section == 'transformatorenwartung' else t.hint }}"></textarea>
         <p class="notice">{{ t.notice if email else t.preview }} <a class="data-link" href="{{ privacy_url }}">{{ privacy.link }}</a></p>
         <div class="buttons">
           {% if email %}<button class="btn primary" type="submit">{{ t.mail }}{{ icon('diagonal') }}</button>{% endif %}
@@ -157,6 +178,10 @@
     <a class="trafo-link" href="{{ page(lang, 'transformatorenwartung') }}">
       <span><strong>{{ service.topic }}</strong><span>{{ service.teaser }}</span></span>
       <span class="btn primary">{{ service.more }}{{ icon('diagonal') }}</span>
+    </a>
+    <a class="trafo-link" href="{{ page(lang, 'schalthandlungen') }}">
+      <span><strong>{{ switch.topic }}</strong><span>{{ switch.teaser }}</span></span>
+      <span class="btn primary">{{ switch.more }}{{ icon('diagonal') }}</span>
     </a>
   </section>
   <section id="praxis" class="soft">
