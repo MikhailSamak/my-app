@@ -3,6 +3,7 @@ import os
 from flask import abort, render_template, url_for
 
 from app import app
+from app.transformers import SERVICE
 from app.copy_site import PAGES
 from app.privacy import PRIVACY
 
@@ -18,7 +19,7 @@ COMPANY = {
 }
 
 
-TEMPLATES = {"index": "base.html", "impressum": "impressum.html", "datenschutz": "datenschutz.html"}
+TEMPLATES = {"index": "base.html", "transformatorenwartung": "transformer.html", "impressum": "impressum.html", "datenschutz": "datenschutz.html"}
 
 
 def preview_name(lang, section):
@@ -42,7 +43,7 @@ def home(lang="de", offline=False, *, section="index"):
     return render_template(
         TEMPLATES[section],
         lang=lang, t=PAGES[lang], asset=asset, page=page, company=COMPANY,
-        is_legal=section != "index", section=section, privacy=PRIVACY[lang],
+        service=SERVICE[lang], is_legal=section in ("impressum", "datenschutz"), section=section, privacy=PRIVACY[lang],
         homepage=page(lang, "index"), imprint_url=page(lang, "impressum"),
         privacy_url=page(lang, "datenschutz"),
         email=os.getenv("PROGRESS_CONTACT_EMAIL", "info@progress.cx").strip(),
@@ -67,3 +68,9 @@ def impressum(lang):
 @app.route("/<lang>/datenschutz/")
 def datenschutz(lang):
     return home(lang, section="datenschutz")
+
+
+@app.route("/transformatorenwartung/", defaults={"lang": "de"})
+@app.route("/<lang>/transformatorenwartung/")
+def transformatorenwartung(lang):
+    return home(lang, section="transformatorenwartung")
