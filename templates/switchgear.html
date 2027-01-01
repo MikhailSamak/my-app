@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 440" fill="none" focusable="false">
+  <defs>
+    <linearGradient id="sw-steel" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#e3eaee"/><stop offset="1" stop-color="#bdcdd7"/>
+    </linearGradient>
+    <linearGradient id="sw-inset" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#a8bac7"/><stop offset="1" stop-color="#c5d3dc"/>
+    </linearGradient>
+    <radialGradient id="sw-ground">
+      <stop stop-color="#07111b" stop-opacity=".85"/><stop offset="1" stop-color="#07111b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="285" cy="401" rx="283" ry="25" fill="url(#sw-ground)"/>
+  <g transform="translate(48 25)">
+    <rect width="474" height="376" rx="4" fill="#192d3e"/>
+    <rect x="1" y="1" width="472" height="5" rx="1" fill="#849bad"/>
+    <path d="M5 364H469" stroke="#51697c" stroke-width="2"/>
+    {% for panel in range(3) %}
+    <g class="sw-panel" transform="translate({{ 4 + panel * 157 }} 8)">
+      <rect width="152" height="351" rx="2" fill="url(#sw-steel)"/>
+      <path d="M2 349V2H150" stroke="#f4f8fa" stroke-width="1.5"/>
+      <rect x="6" y="6" width="140" height="24" rx="2" fill="#20354a"/>
+      <path d="M14 18H42" stroke="#ffbf26" stroke-width="5"/>
+      <rect x="8" y="38" width="136" height="86" rx="2" stroke="#91a5b3"/>
+      <rect x="19" y="49" width="60" height="64" rx="3" fill="#283f51"/>
+      <rect x="25" y="55" width="48" height="28" rx="1" fill="#9bbeca"/>
+      <path d="M32 64H52M32 70H63M32 76H46" stroke="#416274" stroke-width="2.5"/>
+      <path d="M27 92H71M27 101H71" stroke="#cddbe0" stroke-width="4" stroke-dasharray="6 3.5"/>
+      <rect x="98" y="50" width="29" height="27" rx="2" fill="#f3f6f7" stroke="#637887"/>
+      <path d="M103 69H122" stroke="#62778a" stroke-width="2"/>
+      <circle cx="112.5" cy="99" r="7" fill="#435c70" stroke="#25394c" stroke-width="2"/>
+      <path d="M0 132H152M0 199H152" stroke="#40576c" stroke-width="3"/>
+      <rect x="19" y="145" width="114" height="41" rx="4" fill="#405669"/>
+      {% for x in (41,76,111) %}
+      <circle cx="{{ x }}" cy="165.5" r="10" fill="#192c40"/>
+      <circle cx="{{ x }}" cy="165.5" r="4" fill="#788e9d"/>
+      {% endfor %}
+      <path d="M12 212H140V338H12Z" stroke="#9eafbc"/>
+      <rect x="119" y="230" width="11" height="55" rx="4" fill="#284053"/>
+      <path d="M122 235V280" stroke="#506776" stroke-width="1.5"/>
+      <path d="M76 230L59 260H93Z" fill="#ffbf26" stroke="#192e3e" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M79 236L69 250H75L73 257L83 244H77Z" fill="#172635"/>
+      <rect x="32" y="293" width="88" height="32" rx="2" fill="url(#sw-inset)"/>
+      <path d="M40 301H112M40 309H112M40 317H112" stroke="#51687b" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    {% endfor %}
+  </g>
+</svg>
