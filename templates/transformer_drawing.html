@@ -1,0 +1,58 @@
+<svg viewBox="0 0 640 534" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" stroke="#bce5ff" stroke-opacity=".14"/></pattern>
+    <linearGradient id="steel" x2="0.9" y2="0.3"><stop stop-color="#88a8bb"/><stop offset="1" stop-color="#466781"/></linearGradient>
+    <linearGradient id="edge"><stop stop-color="#c1d9e3"/><stop offset=".18" stop-color="#7297ad"/><stop offset="1" stop-color="#324d62"/></linearGradient>
+    <g id="bushing" stroke="#0d1d2b" stroke-width="1.7" fill="url(#edge)">
+      <ellipse rx="23" ry="9"/><path d="M-12 0v-69h24V0q-12 6-24 0Z"/>
+      {% for n in range(5) %}
+      <path transform="translate(0 {{ -12-n*12 }})" d="M-19 0Q-16-9 0-9T19 0Q0 10-19 0Z" fill="#24394d" stroke="#8ba7bb"/>
+      {% endfor %}
+      <path d="M-7-68v-18h14v18q-7 4-14 0Z" fill="#ffbf26"/>
+    </g>
+    <g id="wheel" stroke="#0c1e30" stroke-width="3">
+      <path fill="#35516a" d="m-23-23 40-6v26L-8 9Z"/>
+      <ellipse rx="18" ry="22" fill="url(#edge)"/><ellipse cx="-5" rx="14" ry="21" fill="#456279"/><ellipse cx="-5" rx="6" ry="9" fill="#97b1bf"/>
+    </g>
+  </defs>
+  <rect x="4" y="6" width="632" height="522" fill="url(#grid)"/>
+  <g stroke="#86a4b9" stroke-width="1" opacity=".62">
+    <path d="m38 346 392 171m-400-93 514-179M77 303l450 191M257 519l362-129M37 134l398-108M556 98v312" stroke-dasharray="6 6"/>
+    <path d="M54 158v215m-7-215h14M47 373h14m-7-205 5-10H49zm0 195-5 10h10zM92 404l251 106m-251-114v16m251 90v16"/>
+  </g>
+  <path d="m67 391 294 127 238-92-274-94Z" fill="#061321" opacity=".65"/>
+  <use href="#wheel" x="143" y="390"/><use href="#wheel" x="340" y="465"/><use href="#wheel" x="497" y="410"/>
+  <g stroke="#142b3e" stroke-linejoin="round" stroke-width="2">
+    <path d="m96 337 264 99 180-62v22l-180 65-264-102Z" fill="url(#steel)"/>
+    <path d="M360 436v25l180-65v-22Z" fill="#274459"/>
+    <path d="m112 151 252 83v199l-252-94Z" fill="url(#steel)"/>
+    <path d="m364 234 155-53v199l-155 53Z" fill="#34516b"/>
+    {% for n in range(18) %}
+    <g transform="translate({{ 124+13*n }} {{ 177+4.55*n }})">
+      <path d="M0 0l-30 11v155l30-10Z" fill="#2c485e"/>
+      <path d="M-30 11l-4-1v154l4 2" fill="#a2c0d0" stroke="#7392a8"/>
+    </g>
+    {% endfor %}
+    {% for n in range(11) %}
+    <g transform="translate({{ 376+13*n }} {{ 254-4.45*n }})">
+      <path d="M0 0l27 10v150L0 150Z" fill="#1e374e"/>
+      <path d="M27 10l5-2v151l-5 1" fill="#7494a7" stroke="#59778e"/>
+    </g>
+    {% endfor %}
+    <path d="m94 139 177-55 267 87-175 61Z" fill="#b0c9d6"/>
+    <path d="m94 139 269 93 175-61v13l-175 61-269-93Z" fill="url(#edge)"/>
+    {% for n in range(12) %}<ellipse cx="{{ 109+n*22 }}" cy="{{ 140+n*7.65 }}" rx="3" ry="1.8" fill="#34516b"/>{% endfor %}
+    <path d="M114 289v-55l55 5 1 71-56-20Z" fill="#163249"/>
+    <path d="m114 234 10-5 56 19-10 6Z" fill="#bdd5e0"/>
+    <path d="m114 235 56 19v56l-56-20Z" fill="#6e8fa6"/>
+    <path d="m142 251 20 47-40-14Z" fill="#ffbf26"/>
+    <path d="m144 265-8 10 5 2-3 9 10-12-5-2Z" fill="#0b1c2a" stroke="none"/>
+  </g>
+  {% for n in range(3) %}<use href="#bushing" x="{{ 226+83*n }}" y="{{ 116+n*27 }}"/>{% endfor %}
+  {% for n in range(4) %}<use href="#bushing" transform="translate({{ 159+64*n }} {{ 145+n*22 }}) scale(.64)"/>{% endfor %}
+  <g stroke="#ffbf26" stroke-width="2">
+    <path d="m56 74 61 0 44 43m235-18 68-56h89m-80 244 68-47h63"/>
+    <circle cx="161" cy="117" r="5" fill="#ffbf26"/><circle cx="396" cy="99" r="5" fill="#ffbf26"/><circle cx="473" cy="287" r="5" fill="#ffbf26"/>
+  </g>
+  <g fill="#ffc34c" font-family="Consolas,monospace" font-size="18"><text x="54" y="62">0,4 kV</text><text x="486" y="32">10 kV</text><text x="541" y="229">ONAN</text></g>
+</svg>
