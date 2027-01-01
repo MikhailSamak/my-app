@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if section == 'datenschutz' %}
+  {% if section == 'transformatorenwartung' %}
+  <title>{{ service.title }} | Progress-Elektro</title>
+  <meta name="description" content="{{ service.description }}">
+  {% elif section == 'datenschutz' %}
   <title>{{ privacy.title }} | {{ company.name }}</title>
   <meta name="description" content="{{ privacy.summary }}">
   <meta name="robots" content="noindex">
@@ -16,6 +19,7 @@
   {% for code in languages %}<link rel="alternate" hreflang="{{ code }}" href="{{ page(code) }}">
   {% endfor %}
   <link rel="stylesheet" href="{{ asset('progress.css') }}">
+  <link rel="stylesheet" href="{{ asset('transformer.css') }}">
   {% if not is_legal %}<script defer src="{{ asset('progress.js') }}"></script>{% endif %}
 </head>
 <body>
@@ -23,7 +27,7 @@
 <svg class="icon {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
 {%- endmacro %}
 {% macro brand() -%}
-<a class="brand" href="{{ homepage if is_legal else '#start' }}" aria-label="Progress-Elektro">
+<a class="brand" href="{{ homepage if section != 'index' else '#start' }}" aria-label="Progress-Elektro">
   <svg viewBox="0 0 52 50" fill="currentColor" aria-hidden="true"><path d="M12 4h26c9.7 0 14.5 6.7 11 15-3 7-9.2 11-19 11h-8l6.5-9H33c3.7 0 6.1-1.6 6.7-4.1.6-2.7-.9-4-4.8-4H18L3 33z"/><path d="M0 46 21.3 17H31L19.6 33h8.5L9 49l5.8-11H12L6 46z"/></svg>
   <span>Progress<span class="brand-tail">-Elektro</span></span>
 </a>
@@ -31,6 +35,48 @@
 {% set sections = ['start','leistungen','praxis','unternehmen'] %}
 <a class="skip" href="#main">{{ t.skip }}</a>
 {% include "icons.html" %}
+{% macro contact_form() -%}
+      <form {% if section == 'transformatorenwartung' %}data-selection="{{ service.choose }}" data-empty="{{ service.unset }}"{% endif %} data-service="{{ service.topic if section == 'transformatorenwartung' else '' }}" data-email="{{ email }}" data-success="{{ t.copied }}" data-fallback="{{ t.fallback }}" data-required="{{ t.required }}">
+        {% if section == 'transformatorenwartung' %}
+        <label for="subject">{{ service.kind }}</label>
+        <select id="subject">
+          <option>{{ service.unknown }}</option>
+          {% for kind in service.types %}<option {% if loop.last %}data-dry{% endif %}>{{ kind }}</option>{% endfor %}
+        </select>
+        <fieldset class="tf-choices">
+          <legend>{{ service.choose }}</legend>
+          <p>{{ service.optional }}</p>
+          {% for code, name, detail in service.options %}
+          <label class="tf-choice" for="work-{{ code }}">
+            <input id="work-{{ code }}" type="checkbox" data-work="{{ name }}">
+            <span><strong>{{ name }}</strong><small>{{ detail }}</small></span>
+          </label>
+          {% endfor %}
+          <p id="oil-reason" role="status" hidden>{{ service.dry_note }}</p>
+        </fieldset>
+        {% for field, hint in service.fields %}
+        <label for="unit{{ loop.index }}">{{ field }}</label>
+        <input id="unit{{ loop.index }}" data-detail="{{ field }}" maxlength="65" placeholder="{{ hint }}">
+        {% endfor %}
+        {% else %}
+        <label for="subject">{{ t.topic }}</label>
+        <select id="subject">
+          <option value="">{{ t.other }}</option>
+          {% for item in t['items'] %}<option>{{ item[0] }}</option>{% endfor %}
+          <option>{{ service.topic }}</option>
+        </select>
+        {% endif %}
+        <label for="message">{{ service.tip if section == 'transformatorenwartung' else t.message }}</label>
+        <textarea {% if section != 'transformatorenwartung' %}required {% endif %}id="message" rows="4" maxlength="1200" placeholder="{{ service.hint if section == 'transformatorenwartung' else t.hint }}"></textarea>
+        <p class="notice">{{ t.notice if email else t.preview }} <a class="data-link" href="{{ privacy_url }}">{{ privacy.link }}</a></p>
+        <div class="buttons">
+          {% if email %}<button class="btn primary" type="submit">{{ t.mail }}{{ icon('diagonal') }}</button>{% endif %}
+          <button class="btn {{ 'secondary' if email else 'primary' }}" type="{{ 'button' if email else 'submit' }}" id="copy">{{ t['copy'] }}{{ icon('copy') }}</button>
+        </div>
+        <p id="result" role="status"></p>
+        <textarea aria-label="{{ t['copy'] }}" id="manual" hidden readonly rows="5"></textarea>
+      </form>
+{%- endmacro %}
 {% block content %}
 <main id="main">
   <section class="hero" id="start" aria-label="Progress-Elektro">
@@ -43,7 +89,12 @@
       <div class="wrap bar">
         {{ brand() }}
         <nav id="main-links" aria-label="{{ t.menu }}">
-          {% for id in sections %}<a class="{{ 'current' if loop.first }}" href="#{{ id }}">{{ t.nav[loop.index0] }}</a>{% endfor %}
+          {% for id in sections %}
+          <a class="{{ 'current' if loop.first }}" href="#{{ id }}">{{ t.nav[loop.index0] }}</a>
+          {% if id == 'leistungen' %}
+          <a class="trafo-nav" href="{{ page(lang, 'transformatorenwartung') }}">{{ service.menu_name }}</a>
+          {% endif %}
+          {% endfor %}
           <a class="phone-contact" href="#kontakt">{{ t.contact }}</a>
         </nav>
         <div class="actions">
@@ -103,6 +154,10 @@
       </article>
     {% endfor %}
     </div>
+    <a class="trafo-link" href="{{ page(lang, 'transformatorenwartung') }}">
+      <span><strong>{{ service.topic }}</strong><span>{{ service.teaser }}</span></span>
+      <span class="btn primary">{{ service.more }}{{ icon('diagonal') }}</span>
+    </a>
   </section>
   <section id="praxis" class="soft">
     <div class="wrap section split">
@@ -130,22 +185,7 @@
         <h2>{{ t.contact_title }}</h2><p class="intro">{{ t.contact_text }}</p>
         {% if email %}<a href="mailto:{{ email }}" class="inline">{{ email }}{{ icon('diagonal') }}</a>{% endif %}
       </div>
-      <form data-email="{{ email }}" data-success="{{ t.copied }}" data-fallback="{{ t.fallback }}" data-required="{{ t.required }}">
-        <label for="subject">{{ t.topic }}</label>
-        <select id="subject">
-          <option value="">{{ t.other }}</option>
-          {% for item in t['items'] %}<option>{{ item[0] }}</option>{% endfor %}
-        </select>
-        <label for="message">{{ t.message }}</label>
-        <textarea required id="message" rows="4" maxlength="1200" placeholder="{{ t.hint }}"></textarea>
-        <p class="notice">{{ t.notice if email else t.preview }} <a class="data-link" href="{{ privacy_url }}">{{ privacy.link }}</a></p>
-        <div class="buttons">
-          {% if email %}<button class="btn primary" type="submit">{{ t.mail }}{{ icon('diagonal') }}</button>{% endif %}
-          <button class="btn {{ 'secondary' if email else 'primary' }}" type="{{ 'button' if email else 'submit' }}" id="copy">{{ t['copy'] }}{{ icon('copy') }}</button>
-        </div>
-        <p id="result" role="status"></p>
-        <textarea aria-label="{{ t['copy'] }}" id="manual" hidden readonly rows="5"></textarea>
-      </form>
+      {{ contact_form() }}
     </div>
   </section>
 </main>
